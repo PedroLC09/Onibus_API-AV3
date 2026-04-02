@@ -5,7 +5,17 @@ const create = async (data) => {
   const { nome_linha, numero_linha, origem_linha, destino_linha, sentido_linha, numero_veiculo } = data;
   const sql = 'INSERT INTO linha (nome_linha, numero_linha, origem_linha, destino_linha, sentido_linha, numero_veiculo) VALUES (?, ?, ?, ?, ?, ?)';
   
-  const [result] = await pool.execute(sql, [nome_linha, numero_linha, origem_linha, destino_linha, sentido_linha, numero_veiculo]);
+  // Passamos os valores diretamente do objeto 'data' que veio do controller
+    const values = [
+        data.nome_linha, 
+        data.numero_linha, 
+        data.origem_linha, 
+        data.destino_linha, 
+        data.sentido_linha, 
+        data.numero_veiculo
+    ];
+
+  const [result] = await pool.query(sql, values);
   return { id_linha: result.insertId, ...data };
 };
 

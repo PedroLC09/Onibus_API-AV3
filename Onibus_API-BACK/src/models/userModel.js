@@ -5,9 +5,10 @@ const pool = require('../config/db');
 const create = async (data) => {
     const { nome_usuario, linha_favorita} = data;
     const sql = 'INSERT INTO usuario (nome_usuario, linha_favorita) VALUES (?, ?)';
+    const values = [data.nome_usuario, data.linha_favorita];
 
-    const [result] = await pool.execute(sql, [nome_usuario, linha_favorita]);
-    return { id_usuario: result.insertId, ...data};
+    const [result] = await pool.query(sql, values);
+    return { id_usuario: result.insertId, ...data };
 };
 
 // Função para buscar todos os usuários
